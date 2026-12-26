@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daybook</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f6b55"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f2f5f1;--card:#fff;--ink:#16241f;--mute:#5d6d66;--line:#d8e0da;--main:#0f6b55;--on:#fff;--sun:#f2b134;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#19231f;--ink:#e8efeb;--mute:#9aaca4;--line:#2d3b35;--main:#56c4a4;--on:#08231b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:22px 0 8px}
+input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:11px;min-width:0}
+input,textarea{width:100%}textarea{min-height:90px}button{cursor:pointer}button.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:600}
+form{display:grid;gap:8px;margin:12px 0}.row{display:flex;gap:8px;align-items:center}.grow{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.total{background:var(--main);color:var(--on);border-radius:16px;padding:16px;margin-top:12px}.total b{display:block;font-size:2.1rem;font-variant-numeric:tabular-nums}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item small,.empty{color:var(--mute)}.item small{display:block}
+.item button{padding:6px 9px;font-size:.85rem}input[type=checkbox]{width:26px;height:26px;accent-color:var(--main);flex:none}.done{text-decoration:line-through;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 16px;text-align:center;font-size:.8rem}.cal span{padding:5px 0;border-radius:6px;background:var(--card)}.cal .hit{background:var(--sun);color:#221a05;font-weight:700}.cal .h{background:none;color:var(--mute)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;padding:16px 0;color:var(--mute)}nav button.on{color:var(--main);font-weight:700;box-shadow:inset 0 3px var(--main)}
+</style></head><body><main><header><h1 id="title"></h1><button id="gear" data-a="tab" data-v="settings">Settings</button></header><div id="view"></div></main>
+<nav id="nav"></nav><input type="file" id="file" accept=".json,application/json" hidden><script src="app.js"></script></body></html>
